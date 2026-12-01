@@ -3231,14 +3231,14 @@ export default function TiendaFoxDrop() {
                   <p className={`text-[10px] ${isHalloween ? 'text-gray-400' : 'text-gray-400'}`}>Garantía en cada pedido</p>
                 </div>
               </div>
-              <div className={`flex items-center gap-2.5 px-2 border-l ${isHalloween ? 'border-white/10' : 'border-gray-100'}`}>
+              <div className={`flex items-center gap-2.5 px-2 pt-2 md:pt-0 border-t md:border-t-0 md:border-l ${isHalloween ? 'border-white/10' : 'border-gray-100'}`}>
                 <Coins className={`w-5 h-5 shrink-0 ${isHalloween ? 'text-amber-400' : 'text-amber-500'}`} />
                 <div>
                   <p className={`text-xs font-black leading-tight ${isHalloween ? 'text-white' : 'text-gray-900'}`}>Puntos Fox Rewards</p>
                   <p className={`text-[10px] ${isHalloween ? 'text-gray-400' : 'text-gray-400'}`}>Canjeables por dinero</p>
                 </div>
               </div>
-              <div className={`flex items-center gap-2.5 px-2 border-l ${isHalloween ? 'border-white/10' : 'border-gray-100'}`}>
+              <div className={`flex items-center gap-2.5 px-2 pt-2 md:pt-0 border-t md:border-t-0 border-l ${isHalloween ? 'border-white/10' : 'border-gray-100'}`}>
                 <Send className={`w-5 h-5 shrink-0 ${isHalloween ? 'text-orange-400' : 'text-[#0F3E36]'}`} />
                 <div>
                   <p className={`text-xs font-black leading-tight ${isHalloween ? 'text-white' : 'text-gray-900'}`}>Pedidos Especiales</p>
