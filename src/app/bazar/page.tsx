@@ -48,7 +48,7 @@ export default function BazarCatalogPage() {
     const result: ComboCard[] = [];
 
     // 1. Dúos Clásicos (Crema + Bruma, 10% OFF)
-    const duoCount = Math.min(creams.length, mists.length, 6);
+    const duoCount = Math.min(creams.length, mists.length, 12);
     for (let i = 0; i < duoCount; i++) {
       const c = creams[i];
       const m = mists[i];
@@ -65,7 +65,7 @@ export default function BazarCatalogPage() {
     }
 
     // 2. Dúos Spa (Exfoliante + Crema, 10% OFF)
-    const spaCount = Math.min(scrubs.length, creams.length, 6);
+    const spaCount = Math.min(scrubs.length, creams.length, 10);
     for (let i = 0; i < spaCount; i++) {
       const s = scrubs[i];
       const c = creams[(i + duoCount) % creams.length];
@@ -82,7 +82,7 @@ export default function BazarCatalogPage() {
     }
 
     // 3. Kits Completos (Exfoliante + Crema + Bruma, 15% OFF)
-    const kitCount = Math.min(scrubs.length, creams.length, mists.length, 4);
+    const kitCount = Math.min(scrubs.length, creams.length, mists.length, 8);
     for (let i = 0; i < kitCount; i++) {
       const s = scrubs[i];
       const c = creams[i];
