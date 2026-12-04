@@ -3272,7 +3272,9 @@ export default function TiendaFoxDrop() {
                   ? 'Geles PocketBac & Accesorios • Bath & Body Works'
                   : bbwCollection === 'fall'
                   ? 'Cosecha de Otoño • Bath & Body Works'
-                  : 'Catálogo Bath & Body Works'
+                  : selectedBrand && selectedBrand !== 'Todas'
+                  ? `Catálogo ${selectedBrand}`
+                  : 'Catálogo FoxDrop'
                 }
               </h3>
             </div>
