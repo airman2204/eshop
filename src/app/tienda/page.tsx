@@ -2181,6 +2181,42 @@ export default function TiendaFoxDrop() {
     <div 
       className={`min-h-screen overflow-x-hidden ${storeSettings?.halloweenThemeEnabled ? 'theme-halloween-store' : 'bg-[#F5F2EC] text-[#113B34]'} flex flex-col font-sans selection:bg-[#E65F2B] selection:text-white pb-20 md:pb-0 relative`}
     >
+      {/* Efecto Navideño: Nieve suave que no bloquea clics */}
+      {!storeSettings?.halloweenThemeEnabled && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+          <style>{`
+            @keyframes foxdrop-snow {
+              0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+              15% { opacity: 0.75; }
+              85% { opacity: 0.75; }
+              100% { transform: translateY(105vh) translateX(18px); opacity: 0; }
+            }
+          `}</style>
+          {[
+            { left: '6%', size: 6, dur: '11s', delay: '0s' },
+            { left: '14%', size: 4, dur: '14s', delay: '2s' },
+            { left: '24%', size: 7, dur: '12s', delay: '4s' },
+            { left: '35%', size: 5, dur: '15s', delay: '1s' },
+            { left: '46%', size: 6, dur: '10s', delay: '3s' },
+            { left: '57%', size: 4, dur: '13s', delay: '5s' },
+            { left: '68%', size: 7, dur: '11.5s', delay: '1.5s' },
+            { left: '78%', size: 5, dur: '14.5s', delay: '3.5s' },
+            { left: '88%', size: 6, dur: '12.5s', delay: '0.5s' },
+            { left: '95%', size: 4, dur: '13.5s', delay: '2.5s' },
+          ].map((f, i) => (
+            <span
+              key={i}
+              style={{
+                left: f.left,
+                width: `${f.size}px`,
+                height: `${f.size}px`,
+                animation: `foxdrop-snow ${f.dur} linear ${f.delay} infinite`,
+              }}
+              className="absolute -top-4 rounded-full bg-white/80 shadow-[0_0_6px_rgba(255,255,255,0.9)]"
+            />
+          ))}
+        </div>
+      )}
       {/* Atmósfera dinámica de Halloween (Noche mística, murciélagos y rayos) */}
       {storeSettings?.halloweenThemeEnabled && <HalloweenAtmosphere />}
 
