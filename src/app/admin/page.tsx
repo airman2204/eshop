@@ -5145,7 +5145,7 @@ Cuando ingreses a nuestra tienda en línea con este número de celular (${ticket
         </header>
 
         {/* CONTENIDO PRINCIPAL */}
-        <main className={`flex-1 w-full mx-auto ${
+        <main className={`flex-1 w-full mx-auto ${showBarcodePrintModal ? 'print:hidden' : ''} ${
           (crmSubTab === 'whatsapp' || crmSubTab === 'weavy' || crmSubTab === 'saleads')
             ? 'max-w-none p-0 space-y-0' 
             : 'max-w-7xl p-4 sm:p-6 pb-36 md:pb-8 space-y-6'
