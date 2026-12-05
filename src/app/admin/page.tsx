@@ -14076,7 +14076,8 @@ ${ticketImg}
                   return (
                     <div 
                       key={`${p.id}-${p.copyIndex}-${idx}`}
-                      className="border-2 border-dashed border-slate-300 rounded-2xl p-3 flex flex-col justify-between items-center text-center bg-white shadow-2xs space-y-2 page-break-inside-avoid"
+                      style={{ breakInside: 'avoid', pageBreakInside: 'avoid' }}
+                      className="border-2 border-dashed border-slate-300 rounded-2xl p-3 flex flex-col justify-between items-center text-center bg-white shadow-2xs space-y-2 break-inside-avoid"
                     >
                       {/* Logo / Nombre Tienda */}
                       <div className="w-full flex items-center justify-between border-b border-slate-100 pb-1">
