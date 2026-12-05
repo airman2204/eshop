@@ -11644,42 +11644,24 @@ Cuando ingreses a nuestra tienda en línea con este número de celular (${ticket
                 </div>
 
                 {!posAppliedCoupon && (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setPosAppliedCoupon({ code: 'MOSTRADOR10', discountPercent: 10, campaignName: 'Descuento Mostrador 10%' })}
-                        className="flex-1 py-1.5 px-2.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900 transition cursor-pointer"
-                      >
-                        🏷️ 10% Mostrador
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPosAppliedCoupon({ code: 'MOSTRADOR15', discountPercent: 15, campaignName: 'Descuento Mostrador 15%' })}
-                        className="flex-1 py-1.5 px-2.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900 transition cursor-pointer"
-                      >
-                        🏷️ 15% Mostrador
-                      </button>
-                    </div>
-                    <div className="flex items-center gap-2 bg-white border border-amber-200 rounded-lg px-2.5 py-1.5">
-                      <span className="text-[10px] font-bold text-amber-900 shrink-0">Slider %:</span>
-                      <input
-                        type="range"
-                        min={1}
-                        max={30}
-                        step={1}
-                        defaultValue={10}
-                        onChange={(e) => {
-                          const pct = Number(e.target.value);
-                          setPosAppliedCoupon({
-                            code: `MOSTRADOR${pct}`,
-                            discountPercent: pct,
-                            campaignName: `Descuento Mostrador ${pct}%`,
-                          });
-                        }}
-                        className="w-full accent-[#E65F2B] cursor-pointer"
-                      />
-                    </div>
+                  <div className="flex items-center gap-2 bg-white border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    <span className="text-[10px] font-bold text-amber-900 shrink-0">Descuento Mostrador %:</span>
+                    <input
+                      type="range"
+                      min={1}
+                      max={30}
+                      step={1}
+                      defaultValue={10}
+                      onChange={(e) => {
+                        const pct = Number(e.target.value);
+                        setPosAppliedCoupon({
+                          code: `MOSTRADOR${pct}`,
+                          discountPercent: pct,
+                          campaignName: `Descuento Mostrador ${pct}%`,
+                        });
+                      }}
+                      className="w-full accent-[#E65F2B] cursor-pointer"
+                    />
                   </div>
                 )}
 
