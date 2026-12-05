@@ -300,6 +300,7 @@ const CURATED_COMBOS: CuratedComboSpec[] = [
 export default function BazarCatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [discountRate, setDiscountRate] = useState(10);
 
   useEffect(() => {
     let mounted = true;
@@ -335,7 +336,7 @@ export default function BazarCatalogPage() {
         };
       });
       const regularPrice = resolvedItems.reduce((sum, it) => sum + it.price, 0) || spec.regularPriceFallback;
-      const comboPrice = Math.round((regularPrice * 0.9) / 10) * 10;
+      const comboPrice = Math.round((regularPrice * (1 - discountRate / 100)) / 10) * 10;
       const discountPercent = Math.max(5, Math.round((1 - comboPrice / regularPrice) * 100));
       return {
         ...spec,
@@ -345,7 +346,7 @@ export default function BazarCatalogPage() {
         discountPercent,
       };
     });
-  }, [products]);
+  }, [products, discountRate]);
 
   const sections: CuratedComboSpec['section'][] = [
     'Sets por Fragancia',
@@ -374,14 +375,28 @@ export default function BazarCatalogPage() {
           <span className="text-white/30">|</span>
           <h1 className="text-sm sm:text-base font-extrabold tracking-tight">Catálogo Bazar FoxDrop</h1>
         </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="px-4 py-2 rounded-xl bg-[#E65F2B] hover:bg-[#d25220] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition"
-        >
-          <Printer className="w-4 h-4" />
-          Imprimir / Guardar PDF
-        </button>
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2 bg-white/10 rounded-xl px-3 py-1.5">
+            <span className="text-[11px] font-bold text-white/90">Descuento: {discountRate}%</span>
+            <input
+              type="range"
+              min={8}
+              max={20}
+              step={1}
+              value={discountRate}
+              onChange={(e) => setDiscountRate(Number(e.target.value))}
+              className="w-24 accent-[#E65F2B] cursor-pointer"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="px-4 py-2 rounded-xl bg-[#E65F2B] hover:bg-[#d25220] text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition"
+          >
+            <Printer className="w-4 h-4" />
+            Imprimir / Guardar PDF
+          </button>
+        </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8 space-y-10">
