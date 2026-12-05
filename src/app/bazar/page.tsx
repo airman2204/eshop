@@ -439,14 +439,9 @@ export default function BazarCatalogPage() {
                         className="break-inside-avoid bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between shadow-2xs"
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-3">
-                            <div>
-                              <h4 className="font-black text-sm text-[#113B34]">{combo.title}</h4>
-                              <p className="text-[11px] text-slate-500">{combo.subtitle}</p>
-                            </div>
-                            <span className="px-2.5 py-1 rounded-full bg-[#E65F2B] text-white text-[11px] font-black shrink-0">
-                              -{combo.discountPercent}% OFF
-                            </span>
+                          <div className="mb-3">
+                            <h4 className="font-black text-sm text-[#113B34]">{combo.title}</h4>
+                            <p className="text-[11px] text-slate-500">{combo.subtitle}</p>
                           </div>
 
                           <div className={`grid gap-2 mb-3 ${combo.resolvedItems.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
@@ -465,10 +460,7 @@ export default function BazarCatalogPage() {
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-slate-100 flex items-baseline justify-between">
-                          <span className="text-xs text-slate-400 line-through">
-                            ${combo.regularPrice.toLocaleString('es-MX')} MXN
-                          </span>
+                        <div className="pt-3 border-t border-slate-100 flex items-baseline justify-end">
                           <span className="text-lg font-black text-[#113B34]">
                             ${combo.comboPrice.toLocaleString('es-MX')} MXN
                           </span>
@@ -499,14 +491,9 @@ export default function BazarCatalogPage() {
                           <p className="text-xs font-bold text-[#113B34] line-clamp-2 leading-snug">{p.title}</p>
                         </div>
                         <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="font-black text-[#E65F2B]">
-                              ${(Math.round((Number(p.publicPrice || 0) * (1 - discountRate / 100)) / 10) * 10).toLocaleString('es-MX')}
-                            </span>
-                            <span className="text-[10px] text-slate-400 line-through">
-                              ${Number(p.publicPrice || 0).toLocaleString('es-MX')}
-                            </span>
-                          </div>
+                          <span className="font-black text-[#E65F2B]">
+                            ${(Math.round((Number(p.publicPrice || 0) * (1 - discountRate / 100)) / 10) * 10).toLocaleString('es-MX')}
+                          </span>
                           <span className="text-[10px] font-semibold text-slate-400">{p.stock} disp.</span>
                         </div>
                       </div>
