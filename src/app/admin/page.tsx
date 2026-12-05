@@ -14089,36 +14089,39 @@ ${ticketImg}
                         {p.title}
                       </p>
 
-                      {/* Código de Barras Visual Estilizado (SVG) */}
+                      {/* Código de Barras Real Code 39 (SVG único por SKU) */}
                       <div className="w-full py-1 flex flex-col items-center">
-                        <svg className="w-full h-9" viewBox="0 0 160 36">
-                          {/* Generación de barras simuladas estándar Code128 limpias */}
-                          <rect x="5" y="0" width="3" height="36" fill="#000" />
-                          <rect x="11" y="0" width="2" height="36" fill="#000" />
-                          <rect x="16" y="0" width="4" height="36" fill="#000" />
-                          <rect x="23" y="0" width="2" height="36" fill="#000" />
-                          <rect x="28" y="0" width="5" height="36" fill="#000" />
-                          <rect x="36" y="0" width="2" height="36" fill="#000" />
-                          <rect x="42" y="0" width="3" height="36" fill="#000" />
-                          <rect x="48" y="0" width="4" height="36" fill="#000" />
-                          <rect x="55" y="0" width="2" height="36" fill="#000" />
-                          <rect x="60" y="0" width="5" height="36" fill="#000" />
-                          <rect x="68" y="0" width="3" height="36" fill="#000" />
-                          <rect x="74" y="0" width="2" height="36" fill="#000" />
-                          <rect x="79" y="0" width="4" height="36" fill="#000" />
-                          <rect x="86" y="0" width="2" height="36" fill="#000" />
-                          <rect x="91" y="0" width="5" height="36" fill="#000" />
-                          <rect x="99" y="0" width="2" height="36" fill="#000" />
-                          <rect x="104" y="0" width="4" height="36" fill="#000" />
-                          <rect x="111" y="0" width="2" height="36" fill="#000" />
-                          <rect x="116" y="0" width="5" height="36" fill="#000" />
-                          <rect x="124" y="0" width="3" height="36" fill="#000" />
-                          <rect x="130" y="0" width="2" height="36" fill="#000" />
-                          <rect x="135" y="0" width="4" height="36" fill="#000" />
-                          <rect x="142" y="0" width="2" height="36" fill="#000" />
-                          <rect x="147" y="0" width="4" height="36" fill="#000" />
-                          <rect x="154" y="0" width="2" height="36" fill="#000" />
-                        </svg>
+                        {(() => {
+                          const C39: Record<string, string> = {
+                            '0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw',
+                            '5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn',
+                            'A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn',
+                            'F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn',
+                            'K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn',
+                            'P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn',
+                            'U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn',
+                            'Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn',
+                          };
+                          const clean = `*${displaySku.toUpperCase().replace(/[^0-9A-Z\-. ]/g, '-')}*`;
+                          const bars: { x: number; w: number }[] = [];
+                          let x = 2;
+                          for (const ch of clean) {
+                            const pat = C39[ch] || C39['-'];
+                            for (let i = 0; i < pat.length; i++) {
+                              const w = pat[i] === 'w' ? 3 : 1.2;
+                              if (i % 2 === 0) bars.push({ x, w });
+                              x += w;
+                            }
+                            x += 1.5;
+                          }
+                          return (
+                            <svg className="w-full h-9" viewBox={`0 0 ${Math.ceil(x + 2)} 36`} preserveAspectRatio="none">
+                              {bars.map((b, bi) => (
+                                <rect key={bi} x={b.x} y={0} width={b.w} height={36} fill="#000" />
+                              ))}
+                            </svg>
+                          );
+                        })()}
                         <span className="font-semibold text-[9px] font-bold text-slate-600 tracking-widest mt-0.5">
                           {displaySku}
                         </span>
