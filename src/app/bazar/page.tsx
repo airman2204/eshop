@@ -335,9 +335,11 @@ export default function BazarCatalogPage() {
         };
       });
       const regularPrice = resolvedItems.reduce((sum, it) => sum + it.price, 0) || spec.regularPriceFallback;
-      const discountPercent = Math.max(5, Math.round((1 - spec.comboPrice / regularPrice) * 100));
+      const comboPrice = Math.round((regularPrice * 0.9) / 10) * 10;
+      const discountPercent = Math.max(5, Math.round((1 - comboPrice / regularPrice) * 100));
       return {
         ...spec,
+        comboPrice,
         resolvedItems,
         regularPrice,
         discountPercent,
