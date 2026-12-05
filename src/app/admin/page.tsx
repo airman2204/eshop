@@ -14004,14 +14004,14 @@ ${ticketImg}
       {showBarcodePrintModal && (
         <div 
           onClick={() => setShowBarcodePrintModal(false)}
-          className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150 print:static print:bg-white print:p-0 print:block"
         >
           <div 
             onClick={e => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden"
+            className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden print:max-w-none print:max-h-none print:shadow-none print:border-none print:rounded-none print:overflow-visible"
           >
             {/* Header y Selector de Modo de Impresión */}
-            <div className="bg-slate-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="bg-slate-900 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
               <div className="flex items-center gap-2.5">
                 <Printer className="w-5 h-5 text-cyan-400" />
                 <div>
@@ -14062,7 +14062,7 @@ ${ticketImg}
             </div>
 
             {/* Contenido Imprimible de Etiquetas */}
-            <div className="p-6 overflow-y-auto space-y-4 print:p-0">
+            <div className="p-6 overflow-y-auto space-y-4 print:p-0 print:overflow-visible">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 print:grid-cols-3 print:gap-2">
                 {barcodePrintProducts.flatMap((p) => {
                   const copies = barcodePrintCopiesMode === 'by_stock' ? Math.max(1, p.stock || 1) : 1;
