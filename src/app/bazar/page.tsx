@@ -499,7 +499,14 @@ export default function BazarCatalogPage() {
                           <p className="text-xs font-bold text-[#113B34] line-clamp-2 leading-snug">{p.title}</p>
                         </div>
                         <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                          <span className="font-black text-[#E65F2B]">${Number(p.publicPrice || 0).toLocaleString('es-MX')}</span>
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-black text-[#E65F2B]">
+                              ${(Math.round((Number(p.publicPrice || 0) * (1 - discountRate / 100)) / 10) * 10).toLocaleString('es-MX')}
+                            </span>
+                            <span className="text-[10px] text-slate-400 line-through">
+                              ${Number(p.publicPrice || 0).toLocaleString('es-MX')}
+                            </span>
+                          </div>
                           <span className="text-[10px] font-semibold text-slate-400">{p.stock} disp.</span>
                         </div>
                       </div>
