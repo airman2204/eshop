@@ -2193,27 +2193,32 @@ export default function TiendaFoxDrop() {
             }
           `}</style>
           {[
-            { left: '6%', size: 6, dur: '11s', delay: '0s' },
-            { left: '14%', size: 4, dur: '14s', delay: '2s' },
-            { left: '24%', size: 7, dur: '12s', delay: '4s' },
-            { left: '35%', size: 5, dur: '15s', delay: '1s' },
-            { left: '46%', size: 6, dur: '10s', delay: '3s' },
-            { left: '57%', size: 4, dur: '13s', delay: '5s' },
-            { left: '68%', size: 7, dur: '11.5s', delay: '1.5s' },
-            { left: '78%', size: 5, dur: '14.5s', delay: '3.5s' },
-            { left: '88%', size: 6, dur: '12.5s', delay: '0.5s' },
-            { left: '95%', size: 4, dur: '13.5s', delay: '2.5s' },
+            { left: '4%', size: 12, dur: '10s', delay: '0s' },
+            { left: '10%', size: 16, dur: '13s', delay: '2s' },
+            { left: '17%', size: 11, dur: '11.5s', delay: '4s' },
+            { left: '24%', size: 15, dur: '14s', delay: '1s' },
+            { left: '31%', size: 12, dur: '9.5s', delay: '3s' },
+            { left: '38%', size: 16, dur: '12.5s', delay: '5s' },
+            { left: '45%', size: 11, dur: '11s', delay: '1.5s' },
+            { left: '52%', size: 15, dur: '13.5s', delay: '3.5s' },
+            { left: '59%', size: 13, dur: '10.5s', delay: '0.5s' },
+            { left: '66%', size: 16, dur: '12s', delay: '2.5s' },
+            { left: '73%', size: 11, dur: '14.5s', delay: '4.5s' },
+            { left: '80%', size: 15, dur: '11s', delay: '1.2s' },
+            { left: '87%', size: 13, dur: '13s', delay: '3.2s' },
+            { left: '94%', size: 14, dur: '10s', delay: '0.8s' },
           ].map((f, i) => (
             <span
               key={i}
               style={{
                 left: f.left,
-                width: `${f.size}px`,
-                height: `${f.size}px`,
+                fontSize: `${f.size}px`,
                 animation: `foxdrop-snow ${f.dur} linear ${f.delay} infinite`,
               }}
-              className="absolute -top-4 rounded-full bg-white/80 shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-            />
+              className="absolute -top-6 select-none text-sky-500/60 drop-shadow-[0_1px_2px_rgba(17,59,52,0.2)]"
+            >
+              ❄
+            </span>
           ))}
         </div>
       )}
